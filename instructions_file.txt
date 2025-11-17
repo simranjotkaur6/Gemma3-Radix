@@ -1,0 +1,35 @@
+1. Deploy Gemma 3 (multimodal) in llama.cpp server mode
+
+You must:
+
+a. Download the Gemma 3 multimodal model (Gemma3:12B)
+
+This is Google’s latest open-source vision-language model (Gemma 3).
+
+You need a version compatible with llama.cpp.
+
+b. Run it locally using llama.cpp in server mode
+c. Test the model using the provided benchmark dataset
+
+Use this HF dataset:
+
+🔗 https://huggingface.co/datasets/lmms-lab/llava-bench-in-the-wild
+
+The dataset contains:
+Images
+Prompts
+Expected responses
+Your job is to feed the benchmark samples to your running server model and collect its output.
+
+2. Implement RadixAttention (SGLang KV cache reuse) in llama.cpp
+Your task: Modify llama.cpp to support RadixAttention-like KV cache reuse
+
+3. Compare the performance with the llama.cpp baseline
+Once your modified llama.cpp works, you must run the benchmark again.
+You compare your RadixAttention version vs baseline llama.cpp on:
+Metrics to report
+Inference speed (tokens/sec)
+Latency (time for first token)
+Throughput (multiple concurrent requests)
+Memory usage
+Exact benchmark performance on llava-bench-in-the-wild
